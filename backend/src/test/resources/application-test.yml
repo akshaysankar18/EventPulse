@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:eventpulse_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    hikari:
+      data-source-properties: {}
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+app:
+  seed:
+    enabled: false
+  jwt:
+    secret: test-jwt-secret-for-automated-integration-tests-minimum-length-64-chars
+    expiration-ms: 3600000

@@ -1,0 +1,23 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+target/
+.mvn/timing.properties
+*.log
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Local embedded dev DB files (only used in dev profile)
+backend/data/
+data/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
