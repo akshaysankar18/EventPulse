@@ -29,7 +29,9 @@ import org.springframework.test.web.servlet.MvcResult;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -153,5 +155,22 @@ class SupabaseOAuthIntegrationTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.user.role", is("ORGANIZER")))
             .andExpect(jsonPath("$.user.organization", is("IEEE Chapter")));
+    }
+
+    @Test
+    void allowsCorsPreflightFromNetlifyAndLocalhost() throws Exception {
+        mockMvc.perform(options("/api/auth/oauth/supabase")
+                .header("Origin", "https://eventpulse12.netlify.app")
+                .header("Access-Control-Request-Method", "POST")
+                .header("Access-Control-Request-Headers", "Content-Type,Authorization"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Allow-Origin", "https://eventpulse12.netlify.app"))
+            .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
+
+        mockMvc.perform(options("/api/auth/oauth/supabase")
+                .header("Origin", "http://localhost:5173")
+                .header("Access-Control-Request-Method", "POST"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
     }
 }

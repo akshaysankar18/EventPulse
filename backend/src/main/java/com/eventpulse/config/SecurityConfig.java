@@ -27,7 +27,9 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Configuration
 @EnableWebSecurity
@@ -48,10 +50,15 @@ public class SecurityConfig {
         this.jwtAuthFilter = jwtAuthFilter;
         this.userDetailsService = userDetailsService;
         this.objectMapper = objectMapper;
-        this.allowedOrigins = Arrays.stream(allowedOriginsCsv.split(","))
+        Set<String> origins = new LinkedHashSet<>();
+        origins.add("http://localhost:5173");
+        origins.add("https://eventpulse12.netlify.app");
+        Arrays.stream(allowedOriginsCsv.split(","))
             .map(String::trim)
+            .map(origin -> origin.replaceAll("/+$", ""))
             .filter(s -> !s.isEmpty())
-            .toList();
+            .forEach(origins::add);
+        this.allowedOrigins = List.copyOf(origins);
     }
 
     @Bean
@@ -93,9 +100,9 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(allowedOrigins);
+        config.setAllowedOriginPatterns(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
+        config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(List.of("Content-Disposition"));
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
