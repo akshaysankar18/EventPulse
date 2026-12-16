@@ -4,6 +4,8 @@ EventPulse is a full-stack event management, registration, ticketing, and check-
 
 It combines public event discovery, transactional individual and team registration, seat-accurate capacity enforcement, strict FIFO automatic waitlist promotion, cryptographic QR digital tickets, camera/manual organizer check-in, event schedules, announcements, in-app notifications, and real-time analytics.
 
+**Live Deployment:** [https://eventpulse12.netlify.app/](https://eventpulse12.netlify.app/)
+
 ---
 
 ## Key Features
@@ -152,12 +154,6 @@ The backend integration test suite covers authentication, RBAC, individual & tea
 cd backend
 mvn test
 ```
-
----
-
-## Screenshots
-
-> Add screenshots of the Landing Page, Event Details, Participant QR Tickets, Organizer Analytics, and Live QR Check-In Console here for portfolio presentation.
 
 ---
 
